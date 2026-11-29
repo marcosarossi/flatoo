@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_npc")
 display_name = "El pasante"
+sprite_id = "pasante"
 color = Color(0.3, 0.7, 0.45, 1)
 nose_radius = 55.0
 smell_sensitivity = 1.0

@@ -3,6 +3,8 @@ extends Resource
 ## Parámetros de sentidos y carácter de un tipo de NPC.
 
 @export var display_name: String
+## Prefijo de los sprites en art/npcs (npc_<sprite_id>_...). Vacío = círculo de placeholder.
+@export var sprite_id: String
 @export var color: Color = Color.WHITE
 ## Radio (px) del área de la nariz.
 @export var nose_radius: float = 50.0

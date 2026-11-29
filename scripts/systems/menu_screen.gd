@@ -39,7 +39,13 @@ func _ready() -> void:
 		_foods.append(f)
 		var b := Button.new()
 		b.toggle_mode = true
-		b.custom_minimum_size = Vector2(1000, 54)
+		b.custom_minimum_size = Vector2(1000, 72)
+		var ico := Sprites.get_tex("res://art/ui/ico_%s.svg" % f.id)
+		if ico != null:
+			b.icon = ico
+			b.expand_icon = true
+			b.add_theme_constant_override("icon_max_width", 56)
+			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.add_theme_font_size_override("font_size", 22)
 		b.text = "%s   —   Ruido %d · Olor %d · Duración %d · Presión %d · Mancha %d\n%s" % [
 			f.display_name, f.noise, f.smell, f.duration, f.pressure, f.stain, f.note]

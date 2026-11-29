@@ -175,11 +175,31 @@ func _update_interaction() -> void:
 		nearby.call("rotate_step")
 
 
+## Elige el sprite según estado: pose delatora, aguantando o quieto, y la dirección.
+func _sprite() -> Texture2D:
+	var view: String = Sprites.view_for(facing)[0]
+	var state := "idle"
+	if is_guilty_pose():
+		state = "culpable"
+		view = "abajo"
+	elif holding:
+		state = "aguantar"
+		if view == "arriba":
+			view = "abajo"
+	return Sprites.get_tex("res://art/characters/pj_protagonista_%s_%s_01.svg" % [state, view])
+
+
 func _draw() -> void:
-	var body := Color(0.55, 0.38, 0.2) if GameState.is_dirty else Color(0.95, 0.85, 0.65)
-	draw_circle(Vector2.ZERO, 20.0, body)
-	draw_arc(Vector2.ZERO, 20.0, 0.0, TAU, 24, Color(0.15, 0.1, 0.05), 3.0)
-	draw_circle(facing * 10.0, 5.0, Color(0.15, 0.1, 0.05))
+	var tex := _sprite()
+	if tex != null:
+		var v: Array = Sprites.view_for(facing)
+		var tint := Color(0.75, 0.55, 0.35) if GameState.is_dirty else Color.WHITE
+		Sprites.draw_character(self, tex, v[1] and tex.resource_path.contains("costado"), tint)
+	else:
+		var body := Color(0.55, 0.38, 0.2) if GameState.is_dirty else Color(0.95, 0.85, 0.65)
+		draw_circle(Vector2.ZERO, 20.0, body)
+		draw_arc(Vector2.ZERO, 20.0, 0.0, TAU, 24, Color(0.15, 0.1, 0.05), 3.0)
+		draw_circle(facing * 10.0, 5.0, Color(0.15, 0.1, 0.05))
 	if holding:
 		draw_arc(Vector2.ZERO, 26.0, 0.0, TAU, 24, Color(0.9, 0.4, 0.4), 3.0)
 	if releasing:

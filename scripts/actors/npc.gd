@@ -255,6 +255,27 @@ func _next_waypoint() -> void:
 
 # --- Dibujo -------------------------------------------------------------
 
+## Sprite según estado y hacia dónde mira. Los estados con cara usan la vista de frente
+## (salvo olfatear, que también existe de perfil).
+func _sprite() -> Texture2D:
+	if npc_type.sprite_id == "":
+		return null
+	var view: String = Sprites.view_for(Vector2.from_angle(facing_angle))[0]
+	var anim := "quieto"
+	match state:
+		State.SNIFF:
+			anim = "olfatea"
+			if view == "arriba":
+				view = "abajo"
+		State.SEARCH:
+			anim = "busca"
+			view = "abajo"
+		State.ACCUSE:
+			anim = "acusa"
+			view = "abajo"
+	return Sprites.get_tex("res://art/npcs/npc_%s_%s_%s_01.svg" % [npc_type.sprite_id, anim, view])
+
+
 func _draw() -> void:
 	var cone_col := Color(1.0, 1.0, 0.4, 0.10)
 	var glyph := ""
@@ -275,18 +296,25 @@ func _draw() -> void:
 	draw_colored_polygon(pts, cone_col)
 	var nose := Vector2.from_angle(facing_angle) * 20.0
 	draw_arc(nose, npc_type.nose_radius, 0.0, TAU, 24, Color(0.4, 0.8, 0.4, 0.3), 2.0)
-	draw_circle(Vector2.ZERO, 20.0, npc_type.color)
-	draw_arc(Vector2.ZERO, 20.0, 0.0, TAU, 24, Color(0.1, 0.1, 0.1), 3.0)
-	draw_circle(nose * 0.7, 5.0, Color(0.1, 0.1, 0.1))
-	draw_rect(Rect2(-24, -38, 48, 6), Color(0, 0, 0, 0.5))
-	draw_rect(Rect2(-24, -38, 48.0 * suspicion / 100.0, 6), Color(0.9, 0.25, 0.25))
+	var tex := _sprite()
+	var top := 38.0  # altura sobre el centro donde empiezan barra y globos
+	if tex != null:
+		var flip: bool = Sprites.view_for(Vector2.from_angle(facing_angle))[1] and tex.resource_path.contains("costado")
+		Sprites.draw_character(self, tex, flip)
+		top = -Sprites.HEAD_TOP + 6.0
+	else:
+		draw_circle(Vector2.ZERO, 20.0, npc_type.color)
+		draw_arc(Vector2.ZERO, 20.0, 0.0, TAU, 24, Color(0.1, 0.1, 0.1), 3.0)
+		draw_circle(nose * 0.7, 5.0, Color(0.1, 0.1, 0.1))
+	draw_rect(Rect2(-24, -top, 48, 6), Color(0, 0, 0, 0.5))
+	draw_rect(Rect2(-24, -top, 48.0 * suspicion / 100.0, 6), Color(0.9, 0.25, 0.25))
 	if glyph != "":
-		draw_string(ThemeDB.fallback_font, Vector2(-9, -50), glyph, HORIZONTAL_ALIGNMENT_LEFT, -1, 36,
+		draw_string(ThemeDB.fallback_font, Vector2(-9, -top - 12.0), glyph, HORIZONTAL_ALIGNMENT_LEFT, -1, 36,
 			Color(0.9, 0.1, 0.1) if glyph == "!" else Color(0.95, 0.7, 0.1))
 	if _quip_time > 0.0:
 		var f := ThemeDB.fallback_font
 		var w := f.get_string_size(_quip, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
-		var r := Rect2(-w * 0.5 - 8.0, -100.0, w + 16.0, 26.0)
+		var r := Rect2(-w * 0.5 - 8.0, -top - 62.0, w + 16.0, 26.0)
 		draw_rect(r, Color(1, 1, 1, 0.92))
 		draw_rect(r, Color(0.1, 0.1, 0.1), false, 2.0)
 		draw_string(f, Vector2(r.position.x + 8.0, r.position.y + 19.0), _quip,
