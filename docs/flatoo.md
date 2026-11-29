@@ -25,12 +25,13 @@ Un juego de sigilo 2D donde el arma es tu propio gas: comé, aguantá y soltá s
 
 ## Pilares y bucle de juego
 
-Cuatro pilares deciden qué entra al juego y qué no:
+Cinco pilares deciden qué entra al juego y qué no:
 
 1. **El gas es un objeto físico visible.** Se ve, se mueve, se dispersa y reacciona al entorno. Es el centro de todo.
 2. **Planificar y luego improvisar.** El menú define tus herramientas; el escenario te obliga a adaptarte.
 3. **Riesgo social, no violencia.** Perdés por vergüenza (te descubren o te manchás), nunca por daño.
 4. **Lectura clara a primera vista.** Conos de olfato, barras de presión y sospecha legibles aunque el arte sea a mano y «sucio».
+5. **El misterio olfativo es la mejor jugada.** Que un NPC huela el gas y no sepa de dónde salió es lo más gracioso y lo que más puntos da: el juego premia la confusión ajena, no solo el no ser visto.
 
 ### Bucle principal
 
@@ -127,6 +128,7 @@ Un solo protagonista recorre el escenario libremente; los NPCs huelen, escuchan 
 - **Vista:** cono de visión. Si te ven soltando (pose delatora) o justo al lado de la nube, la culpa va a vos.
 - **Culpa:** cuando alguien huele, busca un culpable entre los que están cerca. El más cercano a la nube o el que tiene «cara de culpable» se lleva la sospecha. Acá nace el juego: alejarse a tiempo, o pararse al lado de otro.
 - **Estados del NPC:** tranquilo → olfatea (signo de pregunta) → busca culpable (mira alrededor) → acusa (signo de exclamación).
+- **Misterio olfativo:** si un NPC olfatea y nunca te vio soltar el gas, cuenta como misterio: se rinde sin culpable (+100) o la sospecha se le pasa sola (+50). Lo expresa con globitos cómicos («¿Se murió algo?», «Seguro fue el gato del vecino»). Si te vio, o le echa la culpa a otro NPC, no cuenta.
 - **Tipos sugeridos:** señora con olfato sensible, nene que acusa en voz alta, jefe distraído con el celular, perro (huele todo, pero también sirve de chivo expiatorio).
 
 ### Ruidos de cobertura
@@ -160,6 +162,7 @@ Ganás si vaciás la presión antes de que termine el tiempo del escenario; perd
 | Cobertura perfecta (ruido sincronizado) | Multiplicador                          |
 | Culpa transferida a otro NPC o al perro | Bonus «chivo expiatorio»               |
 | Olor alto sin detección                 | Bonus «silencioso pero letal»          |
+| NPC que huele y nunca sabe de dónde salió | Bonus «misterio olfativo» (+100 si busca y se rinde, +50 si se le pasa) |
 | Sospecha final baja                     | Bonus «cara de nada»                   |
 | Tiempo restante                         | Bonus menor                            |
 

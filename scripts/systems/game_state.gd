@@ -23,6 +23,8 @@ var clean_released := 0.0
 var covered_released := 0.0
 var perfect_covers := 0
 var scapegoats := 0
+var mysteries := 0
+var mystery_points := 0
 var time_left := LEVEL_TIME
 var ended := false
 var cover_source := ""
@@ -48,6 +50,8 @@ func reset_level_state() -> void:
 	covered_released = 0.0
 	perfect_covers = 0
 	scapegoats = 0
+	mysteries = 0
+	mystery_points = 0
 	time_left = LEVEL_TIME
 	ended = false
 	cover_source = ""
@@ -112,6 +116,12 @@ func register_release(amount: float) -> void:
 		covered_released += amount
 
 
+## Un NPC olió gas y nunca supo de dónde salió.
+func register_mystery(points: int) -> void:
+	mysteries += 1
+	mystery_points += points
+
+
 func end_level(won: bool, reason: String) -> void:
 	if ended:
 		return
@@ -132,6 +142,9 @@ func compute_result(won: bool) -> Dictionary:
 		var b := 150 * scapegoats
 		lines.append(["Chivo expiatorio ×%d" % scapegoats, b])
 		total += b
+	if mysteries > 0:
+		lines.append(["Misterio olfativo ×%d (¿quién fue?)" % mysteries, mystery_points])
+		total += mystery_points
 	if won:
 		if int(stats["smell"]) >= 4:
 			lines.append(["Silencioso pero letal", 200])

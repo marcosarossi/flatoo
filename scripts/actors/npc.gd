@@ -24,6 +24,14 @@ var _wait := 0.0
 var _stuck := 0.0
 var _t := 0.0
 var _cloud_center := Vector2.ZERO
+## Si te vio soltar gas durante este episodio de olfateo, no hay misterio.
+var _saw_player := false
+var _quip := ""
+var _quip_time := 0.0
+
+const SNIFF_QUIPS := ["¿Hueles eso?", "Mmm... ¿qué es ese olor?", "¿Se murió algo?", "*sniff sniff*", "¿Alguien destapó algo?"]
+const SEARCH_QUIPS := ["¿De dónde viene?", "Habrá sido el aire acondicionado...", "Debe ser la cañería", "Miro bajo el escritorio..."]
+const MYSTERY_QUIPS := ["Misterio sin resolver", "Habrá sido mi imaginación", "Ya no sé qué pensar", "Seguro fue el gato del vecino"]
 
 
 func setup(t: NpcType, g: GasField, p: Player, wps: PackedVector2Array, angle: float) -> void:
@@ -63,6 +71,7 @@ func _physics_process(delta: float) -> void:
 	_t += delta
 	_state_time += delta
 	_look_timer = maxf(0.0, _look_timer - delta)
+	_quip_time = maxf(0.0, _quip_time - delta)
 	_update_senses(delta)
 	_update_state()
 	_update_movement(delta)
@@ -81,6 +90,7 @@ func _update_senses(delta: float) -> void:
 	if _can_see_player():
 		var vm := 0.4 if npc_type.distracted else 1.0
 		if player.releasing:
+			_saw_player = true
 			suspicion += 70.0 * delta * vm
 		elif player.holding:
 			suspicion += 5.0 * delta * vm
@@ -126,8 +136,22 @@ func _enter(s: State) -> void:
 	_state_time = 0.0
 	if s == State.SNIFF:
 		_cloud_center = _nose_pos()
+		_saw_player = false
+		_say(SNIFF_QUIPS)
 	elif s == State.SEARCH:
 		_search_base = facing_angle
+		_say(SEARCH_QUIPS)
+
+
+func _say(options: Array, seconds := 2.2) -> void:
+	_quip = options[randi() % options.size()]
+	_quip_time = seconds
+
+
+## Bonus: el NPC olió gas y nunca supo de dónde salió.
+func _mystery(points: int) -> void:
+	GameState.register_mystery(points)
+	_say(MYSTERY_QUIPS, 2.8)
 
 
 func _update_state() -> void:
@@ -141,6 +165,8 @@ func _update_state() -> void:
 			if suspicion >= npc_type.search_threshold and _state_time > 1.0:
 				_enter(State.SEARCH)
 			elif suspicion < 12.0:
+				if not _saw_player:
+					_mystery(50)
 				_enter(State.CALM)
 		State.SEARCH:
 			_target_angle = _search_base + sin(_state_time * 3.0) * 1.2
@@ -179,6 +205,8 @@ func _resolve_blame() -> void:
 	if best == null:
 		suspicion = 30.0
 		_enter(State.CALM)
+		if not _saw_player:
+			_mystery(100)
 		return
 	_enter(State.ACCUSE)
 	if best == player:
@@ -255,3 +283,11 @@ func _draw() -> void:
 	if glyph != "":
 		draw_string(ThemeDB.fallback_font, Vector2(-9, -50), glyph, HORIZONTAL_ALIGNMENT_LEFT, -1, 36,
 			Color(0.9, 0.1, 0.1) if glyph == "!" else Color(0.95, 0.7, 0.1))
+	if _quip_time > 0.0:
+		var f := ThemeDB.fallback_font
+		var w := f.get_string_size(_quip, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
+		var r := Rect2(-w * 0.5 - 8.0, -100.0, w + 16.0, 26.0)
+		draw_rect(r, Color(1, 1, 1, 0.92))
+		draw_rect(r, Color(0.1, 0.1, 0.1), false, 2.0)
+		draw_string(f, Vector2(r.position.x + 8.0, r.position.y + 19.0), _quip,
+			HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0.1, 0.1, 0.1))
