@@ -25,5 +25,5 @@ Prototipo 2D de sigilo cómico creado con Godot 4 y arte dibujado a mano.
 - `scripts/`: sistemas de gameplay y componentes.
 - `docs/`: GDD y plantillas de dibujo.
 
-El detalle completo de arte, mecánicas y alcance está en el GDD de `docs/`.
+El GDD está disponible en [Markdown](docs/flatoo.md) y se conserva el [original de Word](docs/flatoo.docx).
 
