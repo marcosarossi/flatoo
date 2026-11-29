@@ -1,4 +1,4 @@
-# Gas Sigiloso
+# Flatoo
 
 Prototipo 2D de sigilo cómico creado con Godot 4 y arte dibujado a mano.
 
@@ -26,4 +26,3 @@ Prototipo 2D de sigilo cómico creado con Godot 4 y arte dibujado a mano.
 - `docs/`: GDD y plantillas de dibujo.
 
 El GDD está disponible en [Markdown](docs/flatoo.md) y se conserva el [original de Word](docs/flatoo.docx).
-

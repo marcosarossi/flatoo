@@ -3,6 +3,7 @@ extends Control
 ## Menú previo: elegí hasta 3 comidas antes del nivel.
 
 signal start_requested
+signal start_iso_requested
 
 const FOOD_PATHS := [
 	"res://data/foods/gaseosa.tres",
@@ -15,6 +16,7 @@ var _foods: Array[FoodData] = []
 var _buttons: Array[Button] = []
 var _summary: Label
 var _play: Button
+var _play_iso: Button
 
 
 func _ready() -> void:
@@ -62,6 +64,12 @@ func _ready() -> void:
 	_play.add_theme_font_size_override("font_size", 32)
 	_play.pressed.connect(func() -> void: start_requested.emit())
 	box.add_child(_play)
+	_play_iso = Button.new()
+	_play_iso.text = "Jugar (isométrico)"
+	_play_iso.custom_minimum_size = Vector2(300, 64)
+	_play_iso.add_theme_font_size_override("font_size", 32)
+	_play_iso.pressed.connect(func() -> void: start_iso_requested.emit())
+	box.add_child(_play_iso)
 	box.add_child(_title("WASD mover · Shift correr · Espacio soltar (mantené = más) · C aguantar · X toser · E usar · R girar", 18))
 	_refresh()
 
@@ -98,3 +106,4 @@ func _refresh() -> void:
 		s["noise"], s["smell"], s["duration"], s["pressure"], s["stain"],
 		"   ¡TURBO! (presión ×2)" if s["turbo"] else ""]
 	_play.disabled = chosen.is_empty()
+	_play_iso.disabled = chosen.is_empty()

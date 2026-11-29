@@ -301,7 +301,7 @@ func _draw() -> void:
 	if tex != null:
 		var flip: bool = Sprites.view_for(Vector2.from_angle(facing_angle))[1] and tex.resource_path.contains("costado")
 		Sprites.draw_character(self, tex, flip)
-		top = -Sprites.HEAD_TOP + 6.0
+		top = -Sprites.head_top() + 6.0
 	else:
 		draw_circle(Vector2.ZERO, 20.0, npc_type.color)
 		draw_arc(Vector2.ZERO, 20.0, 0.0, TAU, 24, Color(0.1, 0.1, 0.1), 3.0)

@@ -18,7 +18,13 @@ var _printer_timer := 14.0
 var _printer_pending := -1.0
 
 
+func _projection() -> Transform2D:
+	Sprites.sprite_scale = 1.0
+	return Transform2D.IDENTITY
+
+
 func _ready() -> void:
+	Sprites.projection = _projection()
 	GameState.reset_level_state()
 	GameState.level_ended.connect(_on_level_ended)
 	gas = GasField.new()

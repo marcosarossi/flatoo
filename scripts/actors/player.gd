@@ -48,7 +48,7 @@ func _physics_process(delta: float) -> void:
 		releasing = false
 		queue_redraw()
 		return
-	var dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	var dir := Sprites.screen_to_world(Input.get_vector("move_left", "move_right", "move_up", "move_down"))
 	if dir != Vector2.ZERO:
 		facing = dir.normalized()
 	var running := Input.is_action_pressed("run") and dir != Vector2.ZERO
