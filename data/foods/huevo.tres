@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FoodData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/food_data.gd" id="1_food"]
+
+[resource]
+script = ExtResource("1_food")
+id = &"huevo"
+display_name = "Huevo duro"
+noise = 1
+smell = 5
+duration = 3
+pressure = 2
+stain = 1
+color = Color(0.95, 0.9, 0.6, 1)
+note = "El clásico SBD: máximo olor, mínimo ruido."

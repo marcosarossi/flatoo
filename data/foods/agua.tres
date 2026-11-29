@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FoodData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/food_data.gd" id="1_food"]
+
+[resource]
+script = ExtResource("1_food")
+id = &"agua"
+display_name = "Agua"
+noise = 0
+smell = 0
+duration = 0
+pressure = -1
+stain = 0
+color = Color(0.4, 0.7, 0.95, 1)
+note = "Baja la presión: comida segura."

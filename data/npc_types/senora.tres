@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="NpcType" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/npc_type.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+display_name = "La señora"
+color = Color(0.75, 0.45, 0.7, 1)
+nose_radius = 70.0
+smell_sensitivity = 1.6
+hearing_mult = 1.1
+view_range = 380.0
+view_angle = 90.0
+move_speed = 55.0
+search_threshold = 55.0
+search_time = 2.5
+distracted = false
+guilty_face = false

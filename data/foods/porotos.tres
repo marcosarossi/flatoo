@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FoodData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/food_data.gd" id="1_food"]
+
+[resource]
+script = ExtResource("1_food")
+id = &"porotos"
+display_name = "Porotos / guiso"
+noise = 2
+smell = 4
+duration = 5
+pressure = 3
+stain = 2
+color = Color(0.55, 0.32, 0.15, 1)
+note = "Silencioso pero letal: la nube queda mucho tiempo."

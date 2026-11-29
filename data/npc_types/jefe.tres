@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="NpcType" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/npc_type.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+display_name = "El jefe"
+color = Color(0.3, 0.4, 0.7, 1)
+nose_radius = 45.0
+smell_sensitivity = 0.7
+hearing_mult = 0.7
+view_range = 260.0
+view_angle = 60.0
+move_speed = 0.0
+search_threshold = 75.0
+search_time = 3.0
+distracted = true
+guilty_face = true

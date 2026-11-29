@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="NpcType" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/npc_type.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+display_name = "El pasante"
+color = Color(0.3, 0.7, 0.45, 1)
+nose_radius = 55.0
+smell_sensitivity = 1.0
+hearing_mult = 1.0
+view_range = 340.0
+view_angle = 100.0
+move_speed = 80.0
+search_threshold = 45.0
+search_time = 2.0
+distracted = false
+guilty_face = false
